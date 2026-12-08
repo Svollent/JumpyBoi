@@ -1,5 +1,6 @@
 let player;
 let platform;
+let platform2;
 let direction = 1;
 
 function setup() {
@@ -15,9 +16,18 @@ function setup() {
     speed: 5,
   };
 
+  // First platform
   platform = {
     x: 150,
     y: 500,
+    w: 100,
+    h: 12,
+  };
+
+  // Second platform
+  platform2 = {
+    x: 100,
+    y: 300,
     w: 100,
     h: 12,
   };
@@ -26,15 +36,36 @@ function setup() {
 function draw() {
   background(220);
 
-  //platform
-  fill(50, 180, 80);
-  rect(platform.x, platform.y, platform.w, platform.h, 6);
+  // Draw first platform (WITH STRIPES)
+  drawPlatform(platform);
 
-  //player physics
+  // Draw second platform (BLANK)
+  noStroke();
+  fill(150, 150, 150);
+  rect(platform2.x, platform2.y, platform2.w, platform2.h);
+  fill(100, 100, 100);
+  circle(platform2.x + 6, platform2.y + 3, 4);
+  circle(platform2.x + 18, platform2.y + 3, 4);
+  circle(platform2.x + 30, platform2.y + 3, 4);
+  circle(platform2.x + 42, platform2.y + 3, 4);
+  circle(platform2.x + 54, platform2.y + 3, 4);
+  circle(platform2.x + 66, platform2.y + 3, 4);
+  circle(platform2.x + 80, platform2.y + 3, 4);
+  circle(platform2.x + 92, platform2.y + 3, 4);
+  circle(platform2.x + 6, platform2.y + 9, 4);
+  circle(platform2.x + 18, platform2.y + 9, 4);
+  circle(platform2.x + 30, platform2.y + 9, 4);
+  circle(platform2.x + 42, platform2.y + 9, 4);
+  circle(platform2.x + 54, platform2.y + 9, 4);
+  circle(platform2.x + 66, platform2.y + 9, 4);
+  circle(platform2.x + 80, platform2.y + 9, 4);
+  circle(platform2.x + 92, platform2.y + 9, 4);
+
+  // Player physics
   player.velocityY += player.gravity;
   player.y += player.velocityY;
 
-  //horizontal movement
+  // Horizontal movement
   if (keyIsDown(LEFT_ARROW)) {
     player.x -= player.speed;
     direction = -1;
@@ -46,22 +77,21 @@ function draw() {
   }
 
   // Wrap around screen
-  if (player.x < -player.size / 2) {
-    player.x = width + player.size / 2;
+  if (player.x < -17) {
+    player.x = width + 17;
   }
 
-  if (player.x > width + player.size / 2) {
-    player.x = -player.size / 2;
+  if (player.x > width + 17) {
+    player.x = -17;
   }
 
-  //character hitbox
-
+  // Player hitbox
   let feetLeft = player.x - 17;
   let feetRight = player.x + 17;
   let feetBottom = player.y + 27;
   let feetPreviousBottom = feetBottom - player.velocityY;
 
-  //platform collision
+  // Collision with first platform
   if (
     player.velocityY > 0 &&
     feetRight > platform.x &&
@@ -72,8 +102,18 @@ function draw() {
     player.velocityY = player.jumpForce;
   }
 
-  //character
+  // Collision with second platform
+  if (
+    player.velocityY > 0 &&
+    feetRight > platform2.x &&
+    feetLeft < platform2.x + platform2.w &&
+    feetPreviousBottom <= platform2.y &&
+    feetBottom >= platform2.y
+  ) {
+    player.velocityY = player.jumpForce;
+  }
 
+  // Draw Among Us character
   push();
 
   translate(player.x, player.y);
@@ -83,26 +123,54 @@ function draw() {
   noStroke();
   fill(250, 0, 0);
 
-  //bag
-  rect(5, 20, 35, 75, 15);
+  // Backpack
+  rect(0, 25, 55, 75, 15);
 
-  //body
+  // Body
   rect(25, 0, 100, 110, 40, 40, 20, 20);
 
-  //feet
-  rect(20, 80, 40, 55, 12);
-  rect(85, 80, 40, 55, 12);
+  // Feet
+  rect(25, 70, 40, 70, 12);
+  rect(85, 70, 40, 70, 12);
 
-  //face
+  // Visor
   fill(0, 150, 250);
   stroke(0, 80, 130);
   strokeWeight(2);
   rect(65, 25, 65, 35, 18);
 
-  //face outlines
+  // Visor shine
   noStroke();
   fill(180, 230, 255);
   ellipse(82, 33, 15, 7);
 
   pop();
+}
+
+// Platform drawing function (WITH STRIPES)
+function drawPlatform(p) {
+  noStroke();
+  fill(255, 220, 0);
+  rect(p.x, p.y, p.w, p.h, 3);
+
+  // Save canvas settings
+  drawingContext.save();
+
+  // Clip to platform
+  drawingContext.beginPath();
+  drawingContext.rect(p.x, p.y, p.w, p.h);
+  drawingContext.clip();
+
+  // Black diagonal stripes
+  stroke(0);
+  strokeWeight(7);
+
+  for (let i = p.x - 20; i < p.x + p.w + 20; i += 20) {
+    line(i, p.y + p.h, i + 15, p.y);
+  }
+
+  // Restore canvas settings
+  drawingContext.restore();
+
+  noStroke();
 }
