@@ -98,7 +98,7 @@ export default class Character {
     checkPlatform(platforms){
 
       if (this.isFalling == true){
-
+ 
         const feetNow = this.y + this.characterOffsetY;
         this.bottom = feetNow + this.vy;
         this.left = this.x - 20;
