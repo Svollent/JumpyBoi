@@ -1,11 +1,8 @@
 
 export default class Character {
-    constructor(x, y, sizeX, sizeY, img) {
+    constructor(x, y) {
         this.x = x;
         this.y = y;
-        this.sizeX = sizeX;
-        this.sizeY = sizeY;
-        this.img = img;
 
         this.vy = 0;
         this.strength = -15;
@@ -75,4 +72,6 @@ export default class Character {
         this.vy += this.gravity;
         this.y += this.vy;
     }
+
+    
 }
