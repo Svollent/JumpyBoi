@@ -3,6 +3,8 @@ let platform;
 let platform2;
 let platform3;
 let direction = 1;
+let gameOver = false;
+let gameStarted = false;
 
 function setup() {
   createCanvas(400, 600);
@@ -43,6 +45,25 @@ function setup() {
 
 function draw() {
   background(200);
+
+  // Start game button
+  if (!gameStarted) {
+    fill(150, 50, 100);
+    noStroke();
+    rect(75, 300, 250, 75);
+    fill(255);
+    textFont("Comic Sans MS");
+    textSize(48);
+    textAlign(CENTER, CENTER);
+    text("Start game", 200, 340);
+    return;
+  }
+
+  //show game over when character falls out the screen
+  if (gameOver) {
+    drawGameOverScreen();
+    return;
+  }
 
   //first platform appearance
   drawPlatform(platform);
@@ -143,6 +164,11 @@ function draw() {
     player.velocityY = player.jumpForce;
   }
 
+  // Game Over if player falls below the screen
+  if (player.y > height + 50) {
+    gameOver = true;
+  }
+
   // Draw Among Us character
   push();
 
@@ -203,4 +229,64 @@ function drawPlatform(p) {
   drawingContext.restore();
 
   noStroke();
+}
+
+function drawGameOverScreen() {
+  background(220);
+  fill(0);
+  textFont("Comic Sans MS");
+  textSize(48);
+  textAlign(CENTER, CENTER);
+  text("Score:", 200, 50);
+  fill(50, 50, 125);
+  noStroke(0);
+  rect(25, 125, 350, 300);
+  fill(100, 100, 150);
+  rect(50, 150, 300, 250);
+  circle(360, 140, 15, 15);
+  circle(360, 410, 15, 15);
+  circle(40, 140, 15, 15);
+  circle(40, 410, 15, 15);
+  fill(50, 50, 125);
+  rect(75, 185, 250, 75);
+  fill(255);
+  textFont("Comic Sans MS");
+  textSize(48);
+  textAlign(CENTER, CENTER);
+  text("Game over", 200, 225);
+  fill(150, 50, 100);
+  rect(75, 300, 250, 75);
+  fill(255);
+  textFont("Comic Sans MS");
+  textSize(48);
+  textAlign(CENTER, CENTER);
+  text("Play Again", 200, 340);
+}
+
+// Button controls
+function mousePressed() {
+  //start game button
+  if (
+    !gameStarted &&
+    mouseX > 75 &&
+    mouseX < 325 &&
+    mouseY > 300 &&
+    mouseY < 375
+  ) {
+    gameStarted = true;
+  }
+
+  //play
+  else if (
+    gameOver &&
+    mouseX > 75 &&
+    mouseX < 325 &&
+    mouseY > 300 &&
+    mouseY < 375
+  ) {
+    player.x = 200;
+    player.y = 400;
+    player.velocityY = 0;
+    gameOver = false;
+  }
 }
