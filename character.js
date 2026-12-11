@@ -1,6 +1,7 @@
 let player;
 let platform;
 let platform2;
+let platform3;
 let direction = 1;
 
 function setup() {
@@ -16,7 +17,7 @@ function setup() {
     speed: 5,
   };
 
-  // First platform
+  //first platform
   platform = {
     x: 150,
     y: 500,
@@ -24,22 +25,29 @@ function setup() {
     h: 12,
   };
 
-  // Second platform
+  //second platform
   platform2 = {
     x: 100,
     y: 300,
     w: 100,
     h: 12,
   };
+
+  platform3 = {
+    x: 250,
+    y: 400,
+    w: 100,
+    h: 12,
+  };
 }
 
 function draw() {
-  background(220);
+  background(200);
 
-  // Draw first platform (WITH STRIPES)
+  //first platform appearance
   drawPlatform(platform);
 
-  // Draw second platform (BLANK)
+  //second platform appearance
   noStroke();
   fill(150, 150, 150);
   rect(platform2.x, platform2.y, platform2.w, platform2.h);
@@ -60,6 +68,28 @@ function draw() {
   circle(platform2.x + 66, platform2.y + 9, 4);
   circle(platform2.x + 80, platform2.y + 9, 4);
   circle(platform2.x + 92, platform2.y + 9, 4);
+
+  //third platform appearance
+  noStroke();
+  fill(100, 100, 200);
+  rect(platform3.x, platform3.y, platform3.w, platform3.h);
+  fill(75, 75, 150);
+  circle(platform3.x + 6, platform3.y + 3, 4);
+  circle(platform3.x + 18, platform3.y + 3, 4);
+  circle(platform3.x + 30, platform3.y + 3, 4);
+  circle(platform3.x + 42, platform3.y + 3, 4);
+  circle(platform3.x + 54, platform3.y + 3, 4);
+  circle(platform3.x + 66, platform3.y + 3, 4);
+  circle(platform3.x + 80, platform3.y + 3, 4);
+  circle(platform3.x + 92, platform3.y + 3, 4);
+  circle(platform3.x + 6, platform3.y + 9, 4);
+  circle(platform3.x + 18, platform3.y + 9, 4);
+  circle(platform3.x + 30, platform3.y + 9, 4);
+  circle(platform3.x + 42, platform3.y + 9, 4);
+  circle(platform3.x + 54, platform3.y + 9, 4);
+  circle(platform3.x + 66, platform3.y + 9, 4);
+  circle(platform3.x + 80, platform3.y + 9, 4);
+  circle(platform3.x + 92, platform3.y + 9, 4);
 
   // Player physics
   player.velocityY += player.gravity;
