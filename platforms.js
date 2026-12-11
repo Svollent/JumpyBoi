@@ -37,6 +37,8 @@ export default class platform {
             circle(this.x + 80, this.y + 9, 4);
             circle(this.x + 92, this.y + 9, 4);
         }
+
+        
         if (this.wP == 2){
             noStroke();
             fill(255, 220, 0);
