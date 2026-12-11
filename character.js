@@ -5,6 +5,8 @@ export default class Character {
         this.x = x;
         this.y = y;
 
+        this.characterOffsetY = 28;
+
         this.vy = 0;
         this.strength = -15;
         this.gravity = 1;
@@ -13,6 +15,7 @@ export default class Character {
         this.isJumping = false;
         this.isFalling = false;
         this.onPlatform = true;
+        this.facing = 1;
     }
 
     update() {
@@ -30,7 +33,7 @@ export default class Character {
         push();
 
         translate(this.x, this.y);
-        scale(0.33);
+        scale(0.33 * this.facing, 0.33);
         translate(-75, -55);
 
         noStroke();
@@ -71,12 +74,17 @@ export default class Character {
         }
     }
 
+
+    // character can move left
     direction() {
-      if (keyIsDown(LEFT_ARROW)){
+
+      if (keyIsDown(LEFT_ARROW) && this.isJumping == true || keyIsDown(LEFT_ARROW) && this.isFalling == true){
         this.x = this.x - this.horizontalSpeed 
+        this.facing = -1;
       }
-      if (keyIsDown(RIGHT_ARROW)){
+      if (keyIsDown(RIGHT_ARROW) && this.isJumping == true || keyIsDown(RIGHT_ARROW) && this.isFalling == true){
         this.x = this.x + this.horizontalSpeed
+        this.facing = 1;
       }
     }
 
@@ -85,19 +93,28 @@ export default class Character {
         this.y += this.vy;
     }
 
+
+
     checkPlatform(platforms){
 
       if (this.isFalling == true){
 
-        this.bottom = this.y + this.vy;
-        this.leftWidth = 
+        const feetNow = this.y + this.characterOffsetY;
+        this.bottom = feetNow + this.vy;
+        this.left = this.x - 20;
+        this.right = this.x + 20;
 
         for (let i = 0; i < platforms.length; i++){
-          if (platforms[i].y <= this.bottom && platforms[i].y >= this.y && platforms[i].x <= this.leftWidth){
+          const p = platforms[i];
+          const overlapsX = p.x <= this.right && p.x + p.w >= this.left;
+
+          if (feetNow <= p.y && this.bottom >= p.y && overlapsX){
             this.vy = 0;
             this.isFalling = false;
-            this.y = platforms[i].y;
+            this.y = platforms[i].y - this.characterOffsetY;
             this.onPlatform = true;
+            break;
+
           }
         }
       }
