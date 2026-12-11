@@ -68,6 +68,7 @@ function goingUpOnATuesday() {
   }
 }
 
+//detects if game is over
 function gameoverlol() {
   if (char.y > 610) {
     gameover = true;
