@@ -1,3 +1,4 @@
+import platform from "./platforms";
 
 export default class Character {
     constructor(x, y) {
@@ -7,9 +8,11 @@ export default class Character {
         this.vy = 0;
         this.strength = -15;
         this.gravity = 1;
+        this.horizontalSpeed = 6.7;
 
         this.isJumping = false;
         this.isFalling = false;
+        this.onPlatform = true;
     }
 
     update() {
@@ -68,10 +71,36 @@ export default class Character {
         }
     }
 
+    direction() {
+      if (keyIsDown(LEFT_ARROW)){
+        this.x = this.x - this.horizontalSpeed 
+      }
+      if (keyIsDown(RIGHT_ARROW)){
+        this.x = this.x + this.horizontalSpeed
+      }
+    }
+
     falling() {
         this.vy += this.gravity;
         this.y += this.vy;
     }
 
-    
+    checkPlatform(platforms){
+
+      if (this.isFalling == true){
+
+        this.bottom = this.y + this.vy;
+        this.leftWidth = 
+
+        for (let i = 0; i < platforms.length; i++){
+          if (platforms[i].y <= this.bottom && platforms[i].y >= this.y && platforms[i].x <= this.leftWidth){
+            this.vy = 0;
+            this.isFalling = false;
+            this.y = platforms[i].y;
+            this.onPlatform = true;
+          }
+        }
+      }
+
+    }
 }

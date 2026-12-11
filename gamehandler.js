@@ -23,8 +23,13 @@ function draw() {
         platforms[i].draw();
     }
     char.draw();
+    char.checkPlatform(platforms);
+    char.direction();
 }
 
 function keyPressed() {
+    if (keyCode === UP_ARROW && char.onPlatform == true ||  key === ' ' && char.onPlatform == true) {
         char.isJumping = true;
+        char.onPlatform = false;
+    }
 }
