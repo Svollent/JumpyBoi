@@ -1,6 +1,3 @@
-// character.js
-// The player character: holds its own position, movement and jump state,
-// and knows how to update and draw itself.
 
 export default class Character {
     constructor(x, y, sizeX, sizeY, img) {
@@ -29,8 +26,38 @@ export default class Character {
     }
 
     draw() {
-        fill(255, 221, 51);
-        image(this.img, this.x, this.y, this.sizeX, this.sizeY);
+        // Among Us character, centered on (this.x, this.y)
+        push();
+
+        translate(this.x, this.y);
+        scale(0.33);
+        translate(-75, -55);
+
+        noStroke();
+        fill(250, 0, 0);
+
+        // Backpack
+        rect(0, 25, 55, 75, 15);
+
+        // Body
+        rect(25, 0, 100, 110, 40, 40, 20, 20);
+
+        // Feet
+        rect(25, 70, 40, 70, 12);
+        rect(85, 70, 40, 70, 12);
+
+        // Visor
+        fill(0, 150, 250);
+        stroke(0, 80, 130);
+        strokeWeight(2);
+        rect(65, 25, 65, 35, 18);
+
+        // Visor shine
+        noStroke();
+        fill(180, 230, 255);
+        ellipse(82, 33, 15, 7);
+
+        pop();
     }
 
     updateJump() {
