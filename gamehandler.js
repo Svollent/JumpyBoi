@@ -1,16 +1,20 @@
 import Character from "./character.js";
 import platform from "./platforms.js";
 import { drawGameOverScreen } from "./gameover.js";
+import { drawStartGame } from "./start.js";
 
 //two types of platforms currently
 
 const scroll_line = 200;
 
+let score = 0;
+
 let gameover = false;
+let startgame = true;
+
 
 let char;
 let platforms = [];
-let newplatformY;
 
 function setup() {
   createCanvas(400, 600);
@@ -21,16 +25,28 @@ function setup() {
 
 function draw() {
   background(255);
-  char.update();
-  for (let i = 0; i < platforms.length; i++) {
-    platforms[i].draw();
+
+  if (startgame == true){
+    drawStartGame();
+
+  } else if(gameover == true){
+    drawGameOverScreen();
+    } else{
+
+        char.update();
+
+        for (let i = 0; i < platforms.length; i++) {
+            platforms[i].draw();
+        } 
+        char.draw();
+        char.checkPlatform(platforms);
+        char.direction();
+        goingUpOnATuesday();
+        platformGenerator();
+
   }
-  char.draw();
-  char.checkPlatform(platforms);
-  char.direction();
-  goingUpOnATuesday();
-  platformGenerator();
-  gameoverlol();
+    gameoverlol();
+
 }
 
 function keyPressed() {
@@ -43,7 +59,7 @@ function keyPressed() {
   }
 }
 
-//this is my custom generator made from scratch, might not be the best solution but it works and a like it,
+//this is my custom generator made from scratch, might not be the best solution but it works and i like it,
 function platformGenerator() {
   if (platforms.at(-1).y > 50) {
     newplatformY = platforms.at(-1).y - randomInt(50, 100);
@@ -51,6 +67,11 @@ function platformGenerator() {
     platformType = randomInt(1, 2);
     platforms.push(new platform(newplatformX, newplatformY, platformType));
   }
+
+  if (platforms[0].y > 605){
+    platforms.shift();
+  }
+
 }
 
 //random numbers for any usecase(generating new platforms)
@@ -61,6 +82,7 @@ function randomInt(min, max) {
 function goingUpOnATuesday() {
   if (char.y < scroll_line) {
     const difference = scroll_line - char.y;
+    score += difference;
     char.y = scroll_line;
     for (let p of platforms) {
       p.y += difference;
@@ -68,10 +90,31 @@ function goingUpOnATuesday() {
   }
 }
 
+
 //detects if game is over
 function gameoverlol() {
   if (char.y > 610) {
     gameover = true;
     drawGameOverScreen();
+    char.y = 800;
+
   }
 }
+
+
+function mouseClicked(){
+
+    xpos = mouseX >= 75 && mouseX <= 325;
+    ypos = mouseY >= 300 && mouseY <= 375;
+    
+    if (xpos && ypos && startgame == true){
+      startgame = false;
+
+    } else if (xpos && ypos && gameover == true){
+        gameover = false;
+        platforms = [];
+        score = 0;
+        char = new Character(200, 562);
+        platforms.push(new platform(150, 590, 2));
+    }
+  }

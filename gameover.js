@@ -4,7 +4,7 @@ export function drawGameOverScreen() {
   textFont("Comic Sans MS");
   textSize(48);
   textAlign(CENTER, CENTER);
-  text("Score:", 200, 50);
+  text(`Score: ${score}`, 200, 50);
   fill(50, 50, 125);
   noStroke(0);
   rect(25, 125, 350, 300);

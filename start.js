@@ -1,9 +1,5 @@
-function setup() {
-  createCanvas(400, 600);
-}
 
-function draw() {
-  background(200);
+export function drawStartGame() {
 
   //character
   fill(250, 0, 0);
@@ -38,4 +34,18 @@ function draw() {
   textSize(42);
   textAlign(CENTER, CENTER);
   text("Start game", 200, 340);
+
+
 }
+
+function mouseClicked(){
+
+    xpos = mouseX >= 75 && mouseX <= 325;
+    ypos = mouseY >= 300 && mouseY <= 375;
+    xpos2 = 
+    ypos2
+
+    if (xpos && ypos && gamestart == true){
+      startgame = false;
+    }
+  }
